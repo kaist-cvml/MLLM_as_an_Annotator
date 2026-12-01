@@ -344,7 +344,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     ap.add_argument("--run-dir", required=True)
-    ap.add_argument("--set", nargs="*", default=[], help="config overrides, e.g. train.save_every=5")
+    ap.add_argument("--set", nargs="*", action="extend", default=[],
+                    help="config overrides, e.g. train.save_every=5 (--set may be repeated)")
     args = ap.parse_args()
     AnnotatorWorker(config.load(config.path(args.config), args.set), args.run_dir).serve()
 

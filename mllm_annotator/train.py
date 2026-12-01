@@ -455,7 +455,8 @@ def main():
     ap.add_argument("--run-dir", required=True)
     ap.add_argument("--max-steps", type=int, default=None,
                     help="stop after this step; the learning-rate schedules still run over train.steps")
-    ap.add_argument("--set", nargs="*", default=[], help="config overrides, e.g. train.save_every=5")
+    ap.add_argument("--set", nargs="*", action="extend", default=[],
+                    help="config overrides, e.g. train.save_every=5 (--set may be repeated)")
     args = ap.parse_args()
     cfg = config.load(config.path(args.config), args.set)
     dist.init_process_group("nccl", timeout=datetime.timedelta(minutes=30))
